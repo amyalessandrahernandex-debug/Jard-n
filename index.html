@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ead2d4">
+<title> Nuestro jardín ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+:root{--rose:#b77e8b;--rose2:#e8c5cc;--cream:#fff8ed;--sage:#9eae8d;--ink:#745b5b;--green:#a9bd99}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Quicksand,sans-serif;background:linear-gradient(145deg,#f8ece8,#ead2d4 55%,#e8ddcd)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #a66e7c;outline-offset:2px}
+header{text-align:center;padding:25px 14px 10px}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a87983;font-weight:700}
+h1{font:italic 500 clamp(38px,7vw,62px)/1 'Cormorant Garamond',serif;color:#986977;margin:9px 0}
+header p{margin:8px auto 0;max-width:600px;font:italic 19px 'Cormorant Garamond',serif;color:#96727a}
+.shell{max-width:1240px;margin:auto;padding:12px 15px 30px}
+.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 15px}
+.pill{background:#fff9f0d9;border:1px solid #e2c5c7;border-radius:30px;padding:9px 13px;font-size:12px;color:#876873}
+.pill b{color:#9a6574}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:15px;align-items:start}
+.world-card,.panel{background:#fff8efdf;border:1px solid #e4c9c7;border-radius:20px;box-shadow:0 12px 35px #8e647015}
+.world-card{padding:12px;overflow:hidden}
+.world-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 5px 10px}
+.world-head strong{font:italic 25px 'Cormorant Garamond',serif;color:#986977}
+.world-head span{font-size:10px;color:#a17f82}
+#world{position:relative;width:100%;height:600px;overflow:hidden;border-radius:15px;background:linear-gradient(#eee1e1 0%,#dce8d5 39%,#c3d6b4 100%);isolation:isolate;touch-action:manipulation}
+#world:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 15%,#fff9e9b8,transparent 53%),linear-gradient(180deg,#f5e8e5 0%,transparent 38%);pointer-events:none;z-index:0}
+.sun{position:absolute;top:32px;right:12%;width:67px;height:67px;border-radius:50%;background:#fff1c9;box-shadow:0 0 36px #fff0c7;opacity:.9}
+.hill{position:absolute;bottom:9%;width:68%;height:38%;border-radius:50%;background:#a8bd9d;filter:blur(1px);opacity:.55}
+.hill.one{left:-18%;transform:rotate(-12deg)}
+.hill.two{right:-22%;bottom:15%;background:#bdcbaa;transform:rotate(15deg)}
+#ground{position:absolute;inset:0;z-index:2}
+.tile{position:absolute;width:62px;height:36px;transform:translate(-50%,-50%);border:1px solid #ffffff55;background:#b6c99f;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.94;transition:filter .15s,background .15s}
+.tile:nth-child(4n){background:#b1c398}
+.tile:nth-child(5n){background:#c0cda9}
+.tile:hover{filter:brightness(1.12);z-index:4}
+.tile.occupied{background:#a8bd94}
+.tile.selected{background:#e6c4c7;filter:brightness(1.12)}
+#objects{position:absolute;inset:0;z-index:5;pointer-events:none}
+.object{position:absolute;transform:translate(-50%,-72%);pointer-events:auto;cursor:pointer;text-align:center;filter:drop-shadow(0 4px 2px #5c6b4b35);transition:transform .18s}
+.object:hover{transform:translate(-50%,-78%) scale(1.08)}
+.plant{font-size:32px;line-height:1.1;user-select:none}
+.plant.small{font-size:25px}
+.plant.tree{font-size:49px}
+.plant.wilt{filter:grayscale(.55);opacity:.78}
+.object-label{font-size:9px;color:#765e59;background:#fff8e9e8;padding:2px 6px;border-radius:9px;white-space:nowrap}
+.sparkle{position:absolute;pointer-events:none;color:#fff4b5;font-size:15px;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.65)}}
+.pond{position:absolute;left:55%;top:51%;width:188px;height:108px;transform:translate(-50%,-50%) rotate(-27deg);border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#d8eee4,#91bfba 70%,#729e9a);border:8px solid #b9c69f;box-shadow:inset 0 0 0 2px #e8e0c4,0 8px 12px #637d6333;z-index:3}
+.pond:after{content:"";position:absolute;inset:14px 20px;border-top:2px solid #ffffff80;border-radius:50%;transform:rotate(-12deg)}
+.duck{position:absolute;z-index:8;font-size:27px;filter:drop-shadow(0 3px 2px #47635a40);animation:float 3s ease-in-out infinite;cursor:pointer;pointer-events:auto}
+.duck:nth-child(2n){animation-delay:-1.4s}
+@keyframes float{50%{transform:translateY(-5px) rotate(3deg)}}
+.butterfly{position:absolute;z-index:10;font-size:19px;animation:fly 13s ease-in-out infinite alternate;pointer-events:none}
+.butterfly.b2{animation-duration:17s;animation-delay:-7s}
+@keyframes fly{0%{transform:translate(-8px,0) rotate(-8deg)}50%{transform:translate(55px,-35px) rotate(12deg)}100%{transform:translate(110px,12px) rotate(-8deg)}}
+.petal{position:absolute;z-index:11;top:-20px;color:#f7dbe1;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(65px,620px) rotate(310deg);opacity:.12}}
+#toast{position:absolute;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);background:#fff8efed;border:1px solid #e5c9c8;border-radius:22px;padding:9px 14px;font-size:11px;color:#8d6570;box-shadow:0 4px 15px #79555a22;max-width:92%;text-align:center}
+.sidebar{display:grid;gap:11px}
+.panel{padding:14px}
+.panel h2{font:italic 25px 'Cormorant Garamond',serif;color:#986977;margin:0 0 7px}
+.panel p{font-size:11px;line-height:1.6;color:#967c7c;margin:0 0 9px}
+.level{height:8px;background:#ead9d5;border-radius:10px;overflow:hidden;margin:8px 0}
+.level span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d69eaa,#a8b998);transition:width .3s}
+.level-row{display:flex;justify-content:space-between;font-size:10px;color:#9a7b7c}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool{border:1px solid #e4c9c7;border-radius:13px;padding:8px 4px;background:#fffaf3;color:#86636d;font-size:11px;min-height:53px}
+.tool.active{background:#efd6dc;border-color:#c68f9d;box-shadow:inset 0 0 0 1px #c68f9d}
+.tool span{display:block;font-size:20px;margin-bottom:2px}
+.seed-list{display:grid;gap:5px;max-height:220px;overflow:auto}
+.seed{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #ead7d2;border-radius:12px;padding:6px 8px;background:#fffaf4;color:#80636a;font-size:11px}
+.seed.active{border-color:#bc8492;background:#f4e1e4}
+.seed .emoji{font-size:22px}
+.seed small{display:block;color:#a58a89;font-size:9px}
+.seed:disabled{opacity:.43;cursor:not-allowed}
+.action{width:100%;border:0;border-radius:22px;padding:10px 12px;background:#b77e8b;color:white;font-weight:700;font-size:11px;margin-top:6px}
+.action.secondary{background:#e8d2d0;color:#805e67}
+.hint{font-size:10px!important;margin-top:7px!important}
+.minirow{display:flex;gap:6px}
+.minirow button{flex:1}
+.care{display:flex;justify-content:space-between;font-size:10px;color:#967c7c;margin:5px 0}
+.care b{color:#946b75}
+footer{text-align:center;padding:20px;color:#9b7c7e;font:italic 18px 'Cormorant Garamond',serif}
+.modal{position:fixed;inset:0;z-index:50;background:#4b394766;display:none;place-items:center;padding:18px}
+.modal.show{display:grid}
+.dialog{width:min(440px,100%);background:#fff8ed;border:1px solid #e6c9c5;border-radius:20px;padding:23px;text-align:center;box-shadow:0 20px 70px #49303955}
+.dialog h2{font:italic 30px 'Cormorant Garamond',serif;color:#986977;margin:4px 0 10px}
+.dialog p{font-size:12px;line-height:1.8;color:#866b6b;white-space:pre-line}
+.dialog button{border:0;border-radius:20px;background:#b77e8b;color:white;padding:10px 22px;margin-top:8px}
+.close{float:right;background:#f0dfdc!important;color:#805e67!important;margin:0!important;padding:5px 10px!important}
+.legend{font-size:9px;color:#a08483;text-align:center;margin-top:7px}
+.badge{display:inline-block;border-radius:20px;padding:3px 7px;background:#f2e0df;color:#956b75;font-size:9px;margin-left:4px}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.panel:first-child{grid-column:1/-1}}
+@media(max-width:560px){header{padding-top:20px}.shell{padding:8px 9px 23px}.sidebar{grid-template-columns:1fr 1fr}.panel:first-child{grid-column:1/-1}#world{height:490px}.tile{width:49px;height:29px}.pond{width:145px;height:84px}.world-head strong{font-size:22px}.world-head span{font-size:9px}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Un pequeño mundo hecho para tí</div>
+<h1>Nuestro jardín</h1>
+<p>Un lugar para cultivar flores, cuidar patitos y encontrar sorpresas, la jardinería y el amor, también tienen similitudes, sabes? ♡</p>
+</header>
+<main class="shell">
+<div class="topbar">
+<div class="pill">🌷 Semillas: <b id="seedCount">8</b></div>
+<div class="pill">💧 Agua: <b id="waterCount">12</b></div>
+<div class="pill">🦆 Comida: <b id="foodCount">8</b></div>
+<div class="pill">✨ Flores: <b id="flowerCount">0</b></div>
+<div class="pill">💗 Secretos: <b id="loveCount">0</b></div>
+</div>
+<div class="layout">
+<section class="world-card">
+<div class="world-head"><strong>Un pequeño mundo</strong><span>Elegí una acción y tocá el jardín ♡</span></div>
+<div id="world" aria-label="Jardín isométrico interactivo">
+<div class="sun"></div><div class="hill one"></div><div class="hill two"></div>
+<div class="pond" title="Laguna de los patitos"></div>
+<div id="ground"></div><div id="objects"></div>
+<div class="butterfly" style="left:12%;top:22%">🦋</div>
+<div class="butterfly b2" style="left:75%;top:18%">🦋</div>
+<div id="toast" role="status">Elegí una semilla y tocá un espacio libre para plantarla 🌱</div>
+</div>
+<div class="legend">🌸 Las plantas crecen con tiempo y agua, dedicación, al igual que el amor· Tocá las flores para descubrir mensajes secretos</div>
+</section>
+<aside class="sidebar">
+<section class="panel">
+<h2>Tu cuento</h2>
+<p id="levelName">Nivel 1 · Siembra</p>
+<div class="level-row"><span>Progreso del nivel</span><b id="progressText">0 / 3</b></div>
+<div class="level"><span id="progressBar"></span></div>
+<p id="levelHint">Plantá y cuidá tus primeras flores para abrir nuevos rincones y tener cosechas.</p>
+<div class="care"><span>Flores plantadas</span><b id="plantedCount">0</b></div>
+<div class="care"><span>Patitos alimentados</span><b id="duckCount">0</b></div>
+</section>
+<section class="panel">
+<h2>Herramientas</h2>
+<div class="tools">
+<button class="tool active" data-mode="plant"><span>🌱</span>Plantar</button>
+<button class="tool" data-mode="water"><span>💧</span>Regar</button>
+<button class="tool" data-mode="feed"><span>🦆</span>Alimentar</button>
+<button class="tool" data-mode="view"><span>🍃</span>Contemplar</button>
+<button class="tool" data-mode="remove"><span>🧺</span>Retirar</button>
+<button class="tool" data-mode="love"><span>💗</span>Dar cariño</button>
+</div>
+<p class="hint" id="modeHint">Elegí una planta y tocá un espacio libre.</p>
+</section>
+<section class="panel">
+<h2>Semillas <span class="badge">7 variedades</span></h2>
+<div class="seed-list" id="seedList"></div>
+<p class="hint">Las variedades nuevas aparecen al avanzar de nivel.</p>
+</section>
+<section class="panel">
+<h2>La lagunita</h2>
+<p>Los patitos también necesitan cuidados. Elegí «Alimentar» y tocá uno de ellos.</p>
+<div class="care"><span>Patitos felices</span><b id="duckMood">Tranquilos 🦆</b></div>
+<button class="action secondary" id="pondInfo">♡ Un secreto de la laguna</button>
+</section>
+<section class="panel">
+<h2>Un poquito de cuidado</h2>
+<p>Las flores pasan por etapas. Si llevan mucho sin agua, se marchitan; regalas para recuperarlas.</p>
+<button class="action" id="notifyBtn">🔔 Activar recordatorios</button>
+<button class="action secondary" id="saveBtn">♡ Guardar mi jardín</button>
+<p class="hint" id="saveStatus">Guardado automático en este dispositivo.</p>
+</section>
+</aside>
+</div>
+</main>
+<footer>«Que siempre encuentres un lugar bonito donde florecer, con tus metas y sueños» ♡</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="dialog">
+<button class="close" id="closeModal">Cerrar</button>
+<div style="font-size:36px">🌸</div>
+<h2 id="modalTitle">Un mensaje para tí, ¿Que será?</h2>
+<p id="modalText"></p>
+<button id="modalOk">Seguir explorando</button>
+</div>
+</div>
+<script>
+(()=>{'use strict';
+const KEY='jardin_mi_bonita_v2',DAY=86400000,HOUR=3600000;
+const messages=[
+"Así como esta flor, hay cosas bonitas que crecen con paciencia. ♡",
+"El amor y la jardinería tienen muchas similitudes.",
+"Este rinconcito existe porque quería regalarte algo que siguiera floreciendo, como nuestro amor.",
+"No hace falta que todos los días sean perfectos para que algo sea hermoso.",
+"Cada pétalo guarda un pensamiento bonito para ti.",
+"Si hoy necesitás descansar, este jardín te espera sin apuro, podés salir de la página y guardas el proceso.",
+"Cuidar las plantas, las flores y el jardín, es esencial para mantenerlo vivo.",
+"Un jardín no florece de golpe. Las cosas más lindas también llevan su tiempo.",
+"Este pequeño mundo tiene un secreto: fue creado pensando en vos."
+];
+const dedication='Mi bonita; Que cada flor te recuerde cuánto te amo y lo feliz que me hace compartir mi mundo con vos. Te amo, mi bonita. ♡';
+const plants=[
+{id:'daisy',name:'Margarita',emoji:'🌼',cost:1,unlock:1,grow:45,waterNeed:8},
+{id:'tulip',name:'Tulipán',emoji:'🌷',cost:1,unlock:1,grow:55,waterNeed:9},
+{id:'rose',name:'Rosal',emoji:'🌹',cost:2,unlock:2,grow:75,waterNeed:10},
+{id:'lavender',name:'Lavanda',emoji:'🪻',cost:1,unlock:3,grow:65,waterNeed:10},
+{id:'sunflower',name:'Girasol',emoji:'🌻',cost:2,unlock:4,grow:90,waterNeed:12},
+{id:'cherry',name:'Cerezo',emoji:'🌸',cost:3,unlock:5,grow:120,waterNeed:14},
+{id:'magic',name:'Flor encantada',emoji:'💐',cost:3,unlock:6,grow:100,waterNeed:12}
+];
+const levelNames=['','Nuestro Jardín','Amor primaveral','El rincón de las mariposas','La pequeña laguna','Bosque de los cerezos','Jardín encantado','Nuestro paraíso'];
+const goals=[0,3,6,10,14,19,24,30];
+const initial=()=>({
+level:1,seeds:8,water:12,food:8,flowers:[],ducksFed:0,love:0,
+specialFound:false,lastResourceAt:Date.now(),lastReminder:0,
+createdAt:Date.now(),messageIndex:0,selected:'daisy',mode:'plant'
+});
+let state=initial(),toastTimer=null;
+const $=id=>document.getElementById(id),now=()=>Date.now();
+
+function toast(t){
+$('toast').textContent=t;
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$('toast').textContent='Elegí una semilla y tocá un espacio libre para plantar 🌱',4200)
+}
+function save(){
+try{
+localStorage.setItem(KEY,JSON.stringify(state));
+$('saveStatus').textContent='♡ Tu jardín está guardado automáticamente';
+}catch(e){
+$('saveStatus').textContent='No se pudo guardar en este navegador.'
+}
+updateStats()
+}
+function load(){
+try{
+const raw=localStorage.getItem(KEY);
+if(raw){
+const d=JSON.parse(raw);
+if(d&&Array.isArray(d.flowers))state={...initial(),...d};
+}
+}catch(e){console.warn('No se pudo cargar el guardado',e)}
+}
+function plantDef(id){return plants.find(p=>p.id===id)||plants[0]}
+function updateStats(){
+$('seedCount').textContent=state.seeds;
+$('waterCount').textContent=state.water;
+$('foodCount').textContent=state.food;
+$('flowerCount').textContent=state.flowers.filter(f=>f.stage>=2&&!f.wilted).length;
+$('loveCount').textContent=state.love;
+$('plantedCount').textContent=state.flowers.length;
+$('duckCount').textContent=state.ducksFed;
+$('levelName').textContent=`Nivel ${state.level} · ${levelNames[state.level]}`;
+const start=goals[state.level-1],end=goals[state.level]||30;
+const progress=Math.max(0,Math.min(end-start,state.flowers.length-start));
+$('progressText').textContent=`${progress} / ${end-start}`;
+$('progressBar').style.width=`${Math.min(100,progress/Math.max(1,end-start)*100)}%`;
+$('levelHint').textContent=state.level===7?'¡Llegaste al jardín más especial! Seguí cuidándolo y decorándolo a tu manera.':`Plantá ${end-state.flowers.length} flor(es) más para descubrir: ${levelNames[state.level+1]}.`;
+$('duckMood').textContent=state.ducksFed>=8?'Felices y juguetones 💛':state.ducksFed>=3?'Contentos 🦆':'Esperando cariño 🦆';
+renderSeeds()
+}
+function renderSeeds(){
+const list=$('seedList');list.innerHTML='';
+plants.forEach(p=>{
+const unlocked=state.level>=p.unlock,b=document.createElement('button');
+b.className='seed'+(state.selected===p.id?' active':'');
+b.disabled=!unlocked;
+b.innerHTML=`<span class="emoji">${p.emoji}</span><span>${p.name}<small>${unlocked?`Costo: ${p.cost} semilla${p.cost>1?'s':''} · ${p.grow}s para florecer`:`Se desbloquea en nivel ${p.unlock}`}</small></span>`;
+b.addEventListener('click',()=>{
+state.selected=p.id;state.mode='plant';setModeButtons();renderSeeds();
+toast(`Elegiste ${p.name}. Tocá un espacio vacío 🌱`)
+});
+list.appendChild(b)
+})
+}
+function setModeButtons(){
+document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+const hints={
+plant:'Elegí una semilla y tocá un espacio libre.',
+water:'Tocá una planta para regarla. Un riego la hidrata y ayuda a crecer.',
+feed:'Tocá uno de los patitos para darles comida.',
+view:'Tocá flores y rincones para descubrir mensajes secretos.',
+remove:'Tocá una planta para retirarla y recuperar una semilla.',
+love:'Tocá una flor para darle cariño y sumar corazones.'
+};
+$('modeHint').textContent=hints[state.mode]
+}
+function coords(x,y){
+const w=$('world').clientWidth,h=$('world').clientHeight,tw=Math.min(60,w/13),th=tw*.58,ox=w*.5,oy=h*.12;
+return{left:ox+(x-y)*tw*.5,top:oy+(x+y)*th*.5}
+}
+function buildGround(){
+const root=$('ground');root.innerHTML='';
+const w=$('world').clientWidth,h=$('world').clientHeight;
+for(let y=0;y<13;y++)for(let x=0;x<13;x++){
+const pos=coords(x,y);
+if(pos.left<5||pos.left>w-5||pos.top<22||pos.top>h-8)continue;
+const tile=document.createElement('button');
+tile.className='tile';
+tile.style.left=pos.left+'px';tile.style.top=pos.top+'px';
+tile.setAttribute('aria-label',`Espacio de jardín ${x+1}, ${y+1}`);
+tile.addEventListener('click',()=>handleTile(x,y));
+root.appendChild(tile)
+}
+}
+function findPlant(x,y){return state.flowers.find(f=>f.x===x&&f.y===y)}
+function handleTile(x,y){
+const f=findPlant(x,y);
+if(state.mode==='plant'){
+if(f){toast('Ese espacio ya tiene una planta. Probá regarla o contemplarla.');return}
+const p=plantDef(state.selected);
+if(state.seeds<p.cost){toast('Te faltan semillas mamor. Los patitos a veces regalan algunas.');return}
+state.seeds-=p.cost;
+state.flowers.push({x,y,type:p.id,stage:0,plantedAt:now(),wateredAt:0,wilted:false,messageSeen:false,loved:false});
+save();renderObjects();toast(`¡Plantaste ${p.name}! Dale agua para ayudarla a crecer 🌱`);
+checkLevel();return
+}
+if(!f){
+if(state.mode==='view')showModal('Un rincón tranquilo','A veces también es bonito detenerse y disfrutar lo que ya está creciendo. ♡');
+else toast('Tocá una planta o un patito para realizar esa acción.');
+return
+}
+handlePlant(f)
+}
+function handlePlant(f){
+if(state.mode==='water')waterPlant(f);
+else if(state.mode==='view')revealPlant(f);
+else if(state.mode==='love')lovePlant(f);
+else if(state.mode==='remove')removePlant(f);
+else toast('Elegí una acción para cuidar esta planta.')
+}
+function waterPlant(f){
+if(state.water<=0){toast('No te queda agua. Se recarga poco a poco con el tiempo.');return}
+state.water--;f.wateredAt=now();f.wilted=false;
+f.stage=Math.min(2,(f.stage||0)+1);f.lastCare=now();
+if(f.stage>=2)f.bloomAt=now();
+save();renderObjects();
+toast(f.stage>=2?'¡Floreció! Qué bonito rincón estás creando mamorr🌸':'Tu plantita recibió agua. Seguí cuidándola 💧');
+checkLevel()
+}
+function lovePlant(f){
+if(f.lovedAt&&now()-f.lovedAt<10*60*1000){toast('Esta flor todavía guarda tu cariño. Volvé a visitarla más tarde. ♡');return}
+f.lovedAt=now();f.loved=true;state.love++;
+if(state.love%5===0)state.seeds++;
+save();renderObjects();toast('Un poquito de cariño para esta flor. Sumaste un corazón 💗')
+}
+function removePlant(f){
+state.flowers=state.flowers.filter(x=>x!==f);
+state.seeds=Math.min(30,state.seeds+1);
+save();renderObjects();toast('Retiraste la planta y recuperaste una semilla.')
+}
+function revealPlant(f){
+if(f.type==='magic'){
+showModal('Una flor especial para vos',dedication);
+state.specialFound=true;save();return
+}
+if(f.stage<2){
+f.stage++;
+if(f.stage>=2){f.bloomAt=now();toast('¡Tu flor abrió sus pétalos con tu cariño! 🌸')}
+else toast('La plantita creció un poquito al acariciarla. ♡')
+}
+const index=(f.x*7+f.y*3+state.messageIndex)%messages.length;
+state.messageIndex++;f.messageSeen=true;
+save();renderObjects();
+showModal('Un mensaje entre las flores',messages[index])
+}
+function showModal(title,text){
+$('modalTitle').textContent=title;
+$('modalText').textContent=text;
+$('modal').classList.add('show')
+}
+function closeModal(){$('modal').classList.remove('show')}
+function renderObjects(){
+const root=$('objects');root.innerHTML='';
+state.flowers.forEach(f=>{
+const pos=coords(f.x,f.y),p=plantDef(f.type),el=document.createElement('div');
+el.className='object';el.style.left=pos.left+'px';el.style.top=(pos.top-7)+'px';
+const emoji=f.stage>=2?p.emoji:(f.stage===1?'🌱':'🪴');
+const size=f.type==='cherry'?'tree':f.stage===0?'small':'';
+el.innerHTML=`<div class="plant ${size} ${f.wilted?'wilt':''}">${emoji}</div>${f.loved?'<div class="object-label">♡</div>':''}`;
+el.title=`${p.name} · ${f.wilted?'necesita agua':f.stage>=2?'florecida':'en crecimiento'}`;
+el.addEventListener('click',e=>{e.stopPropagation();handlePlant(f)});
+root.appendChild(el)
+});
+const ducks=[{x:53,y:48},{x:58,y:52},{x:49,y:53}];
+ducks.forEach((d,i)=>{
+const duck=document.createElement('button');
+duck.className='duck';duck.textContent='🦆';
+duck.style.left=(d.x/100*$('world').clientWidth)+'px';
+duck.style.top=(d.y/100*$('world').clientHeight)+'px';
+duck.style.animationDelay=(-i*.7)+'s';
+duck.style.background='transparent';duck.style.border='0';
+duck.setAttribute('aria-label','Patito: tocar para alimentar');
+duck.addEventListener('click',e=>{e.stopPropagation();feedDuck()});
+root.appendChild(duck)
+})
+}
+function feedDuck(){
+if(state.mode!=='feed'){toast('Elegí primero la herramienta «Alimentar» 🦆');return}
+if(state.food<=0){toast('No queda comida. Se repondrá con el tiempo.');return}
+state.food--;state.ducksFed++;
+if(state.ducksFed%3===0){
+state.seeds++;
+showModal('¡Cuac, cuac! 🦆','Los patitos están felices y te dejaron una semillita como regalo. Gracias por cuidarlos mamor. ♡')
+}else toast('¡Cuac! Los patitos están felices. ♡');
+save();renderObjects()
+}
+function checkLevel(){
+const total=state.flowers.length;let changed=false;
+while(state.level<7&&total>=goals[state.level]){
+state.level++;changed=true;
+showModal(`¡Nivel ${state.level}! · ${levelNames[state.level]}`,`Tu jardín está creciendo. Desbloqueaste nuevas semillas y un nuevo rincón: ${levelNames[state.level]}. ♡`)
+}
+if(changed){state.seeds+=2;state.water=Math.min(20,state.water+3);save()}
+updateStats()
+}
+function growthTick(){
+const t=now();let changed=false;
+state.flowers.forEach(f=>{
+const p=plantDef(f.type);
+if(f.stage<2&&f.wateredAt&&t-f.wateredAt>=p.grow*1000){f.stage=2;f.wilted=false;f.bloomAt=t;changed=true}
+if(f.stage>0&&f.wateredAt&&t-f.wateredAt>p.waterNeed*HOUR&&!f.wilted){f.wilted=true;changed=true}
+});
+const elapsed=Math.max(0,t-(state.lastResourceAt||t));
+const blocks=Math.floor(elapsed/(6*HOUR));
+if(blocks>0){
+state.water=Math.min(20,state.water+blocks*2);
+state.food=Math.min(16,state.food+blocks);
+state.seeds=Math.min(30,state.seeds+Math.floor(blocks/4));
+state.lastResourceAt=(state.lastResourceAt||t)+blocks*6*HOUR;
+changed=true
+}
+if(changed){save();renderObjects()}
+}
+function reminderCheck(){
+if(!('Notification'in window)||Notification.permission!=='granted')return;
+const t=now(),due=state.flowers.filter(f=>f.stage<2||f.wilted);
+if(due.length&&t-(state.lastReminder||0)>4*HOUR){
+try{
+new Notification('Tu jardín te necesita 🌷',{body:`Hay ${due.length} plantita(s) que agradecerían un poquito de agua.`});
+state.lastReminder=t;save()
+}catch(e){}
+}
+}
+$('notifyBtn').addEventListener('click',async()=>{
+if(!('Notification'in window)){
+showModal('Recordatorios no disponibles','Este jardín no permite notificaciones. El jardín seguirá funcionando y guardando tu progreso.');
+return
+}
+try{
+const perm=await Notification.requestPermission();
+if(perm==='granted'){
+showModal('Recordatorios activados ♡','Cuando tengas el jardín abierto, revisaremos si hay plantas que necesitan agua y te avisaremos. Si cerrás la página, los avisos no están garantizados.');
+reminderCheck()
+}else showModal('Sin permiso de notificaciones','No pasa nada. Podés seguir jugando y el progreso se guardará normalmente.')
+}catch(e){showModal('No se pudieron activar','El navegador no permitió activar las notificaciones.')}
+});
+$('saveBtn').addEventListener('click',()=>{save();toast('Tu jardín quedó guardado ♡')});
+$('pondInfo').addEventListener('click',()=>showModal('El secreto de la laguna','Dicen que los patitos llegaron aquí porque encontraron un lugar tranquilo. Si los alimentás con frecuencia, te compartirán semillas para que el jardín siga creciendo. 🦆'));
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{
+state.mode=b.dataset.mode;setModeButtons();toast($('modeHint').textContent)
+}));
+$('closeModal').addEventListener('click',closeModal);
+$('modalOk').addEventListener('click',closeModal);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+window.addEventListener('resize',()=>{buildGround();renderObjects()});
+window.addEventListener('beforeunload',()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}});
+load();buildGround();setModeButtons();renderObjects();updateStats();growthTick();
+setInterval(()=>{growthTick();reminderCheck()},30000);
+for(let i=0;i<16;i++){
+const p=document.createElement('span');
+p.className='petal';p.textContent=Math.random()>.5?'✿':'❀';
+p.style.left=Math.random()*100+'%';
+p.style.animationDuration=(12+Math.random()*14)+'s';
+p.style.animationDelay=(-Math.random()*22)+'s';
+p.style.fontSize=(10+Math.random()*9)+'px';
+$('world').appendChild(p)
+}
+})();
+</script>
+</body>
+</html>
